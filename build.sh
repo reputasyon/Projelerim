@@ -1,9 +1,9 @@
 #!/bin/zsh
 set -e
 
-SRC_DIR="$HOME/Documents/Projelerim"
-APP="$HOME/Applications/Projelerim.app"
-BIN="$APP/Contents/MacOS/Projelerim"
+SRC_DIR="${0:A:h}"
+APP="$HOME/Applications/ProjectDock.app"
+BIN="$APP/Contents/MacOS/ProjectDock"
 
 echo "▸ Bundle hazırlanıyor…"
 rm -rf "$APP"
@@ -14,13 +14,13 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleName</key>            <string>Projelerim</string>
-    <key>CFBundleDisplayName</key>     <string>Projelerim</string>
-    <key>CFBundleIdentifier</key>      <string>com.abdullah.projelerim</string>
+    <key>CFBundleName</key>            <string>ProjectDock</string>
+    <key>CFBundleDisplayName</key>     <string>ProjectDock</string>
+    <key>CFBundleIdentifier</key>      <string>com.reputasyon.projectdock</string>
     <key>CFBundleVersion</key>         <string>1</string>
     <key>CFBundleShortVersionString</key><string>1.0</string>
     <key>CFBundlePackageType</key>     <string>APPL</string>
-    <key>CFBundleExecutable</key>      <string>Projelerim</string>
+    <key>CFBundleExecutable</key>      <string>ProjectDock</string>
     <key>LSMinimumSystemVersion</key>  <string>13.0</string>
     <key>LSUIElement</key>             <true/>
     <key>NSAppleEventsUsageDescription</key>

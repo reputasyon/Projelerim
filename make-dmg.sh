@@ -2,11 +2,11 @@
 set -e
 
 # Önce uygulamayı derle
-"$(dirname "$0")/build.sh"
+"${0:A:h}/build.sh"
 
-APP="$HOME/Applications/Projelerim.app"
-STAGE="$(mktemp -d)/Projelerim"
-DMG="$HOME/Desktop/Projelerim.dmg"
+APP="$HOME/Applications/ProjectDock.app"
+STAGE="$(mktemp -d)/ProjectDock"
+DMG="$HOME/Desktop/ProjectDock.dmg"
 
 echo "▸ DMG hazırlanıyor…"
 mkdir -p "$STAGE"
@@ -14,7 +14,7 @@ cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"   # sürükle-bırak hedefi
 
 rm -f "$DMG"
-hdiutil create -volname "Projelerim" \
+hdiutil create -volname "ProjectDock" \
     -srcfolder "$STAGE" \
     -ov -format UDZO \
     "$DMG" >/dev/null

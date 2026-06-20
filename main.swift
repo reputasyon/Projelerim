@@ -62,7 +62,7 @@ enum Launcher {
         guard ensureAccessibility() else {
             let a = NSAlert()
             a.messageText = "Erişilebilirlik izni gerekiyor"
-            a.informativeText = "Ghostty'de pane açabilmem için Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik bölümünden “Projelerim” uygulamasına izin ver. Açılan pencereden izni verdikten sonra tekrar dene."
+            a.informativeText = "Ghostty'de pane açabilmem için Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik bölümünden “ProjectDock” uygulamasına izin ver. Açılan pencereden izni verdikten sonra tekrar dene."
             a.addButton(withTitle: "Ayarları Aç")
             a.addButton(withTitle: "Vazgeç")
             NSApp.activate(ignoringOtherApps: true)
@@ -192,7 +192,7 @@ struct ContentView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 7) {
                 Image(systemName: "square.grid.2x2.fill").font(.system(size: 12)).foregroundColor(.accentColor)
-                Text("Projelerim").font(.system(size: 13, weight: .semibold))
+                Text("ProjectDock").font(.system(size: 13, weight: .semibold))
                 Spacer()
             }
             .padding(.horizontal, 12).padding(.top, 11).padding(.bottom, 7)
@@ -289,7 +289,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ note: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let b = statusItem.button {
-            b.image = NSImage(systemSymbolName: "square.grid.2x2.fill", accessibilityDescription: "Projelerim")
+            b.image = NSImage(systemSymbolName: "square.grid.2x2.fill", accessibilityDescription: "ProjectDock")
             b.image?.isTemplate = true
             let hv = HoverView(frame: b.bounds)
             hv.autoresizingMask = [.width, .height]
