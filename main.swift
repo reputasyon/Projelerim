@@ -289,8 +289,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ note: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let b = statusItem.button {
-            b.image = NSImage(systemSymbolName: "square.grid.2x2.fill", accessibilityDescription: "ProjectDock")
-            b.image?.isTemplate = true
+            if let glass = NSImage(named: "menubar") {
+                glass.size = NSSize(width: 18, height: 18)
+                glass.isTemplate = false   // cam logo renkli kalsın
+                b.image = glass
+            } else {
+                b.image = NSImage(systemSymbolName: "square.grid.2x2.fill", accessibilityDescription: "ProjectDock")
+                b.image?.isTemplate = true
+            }
             let hv = HoverView(frame: b.bounds)
             hv.autoresizingMask = [.width, .height]
             hv.onEnter = { [weak self] in self?.enterStatus() }
